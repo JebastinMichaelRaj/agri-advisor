@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Results for Pune · Agri Advisor</title>
+  
+  <style>
+:root {
+  --bg: #f4f5ee; --surface: #ffffff; --ink: #1d2a1f; --muted: #556255;
+  --line: #d9ddd0; --brand: #1f5c38; --brand-ink: #ffffff; --accent: #3f8f55;
+  --warn: #a63a1b; --watch: #8a6100; --info: #1f5c38; --flag: #fff3d1;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121712; --surface: #1b221b; --ink: #e8ede4; --muted: #a9b5a6;
+    --line: #333d32; --brand: #7fcf96; --brand-ink: #0f2015; --accent: #6bbd82;
+    --warn: #ff9a7a; --watch: #f0c35a; --info: #7fcf96; --flag: #3a3014;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+h1 { font-size: 1.8rem; line-height: 1.2; margin: 28px 0 8px; }
+h2 { font-size: 1.25rem; margin: 24px 0 10px; }
+h3 { font-size: 1.05rem; margin: 0; }
+a { color: var(--brand); }
+.lead { color: var(--muted); max-width: 62ch; }
+.muted { color: var(--muted); font-size: .9rem; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 8px; top: 8px; background: var(--surface); padding: 8px; z-index: 2; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.topbar { background: var(--brand); color: var(--brand-ink); }
+.topbar .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-top: 12px; padding-bottom: 12px; }
+.topbar a { color: var(--brand-ink); text-decoration: none; }
+.brand { font-weight: 700; font-size: 1.15rem; }
+nav a { display: inline-block; padding: 4px 10px; border-radius: 6px; }
+.topbar nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 currentColor; font-weight: 600; }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin: 14px 0; }
+.card > h2:first-child { margin-top: 0; }
+.columns { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 20px; align-items: start; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+label { display: block; font-weight: 600; font-size: .92rem; margin: 12px 0 4px; }
+input, select { width: 100%; padding: 9px 10px; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--warn); border-width: 2px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+button, .button { display: inline-block; font: inherit; font-weight: 600; cursor: pointer; background: var(--brand); color: var(--brand-ink); border: 1px solid var(--brand); border-radius: 8px; padding: 10px 18px; text-decoration: none; }
+form > button[type="submit"] { margin-top: 18px; }
+button.secondary { background: transparent; color: var(--brand); }
+button.small { padding: 3px 10px; font-size: .85rem; margin: 0; }
+td form > button[type="submit"] { margin-top: 0; }
+button:disabled { opacity: .6; cursor: wait; }
+[hidden] { display: none !important; }
+.inline { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+.inline > div { flex: 1 1 240px; }
+
+.error { display: block; color: var(--warn); font-size: .85rem; margin-top: 3px; }
+.notice { background: var(--surface); border-left: 4px solid var(--accent); padding: 10px 14px; border-radius: 6px; }
+.notice.bad { border-left-color: var(--warn); }
+.sample-flag { background: var(--flag); padding: 8px 12px; border-radius: 8px; font-size: .92rem; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 16px 0 6px; }
+.facts div { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.facts dt { color: var(--muted); font-size: .8rem; }
+.facts dd { margin: 0; font-weight: 600; }
+
+.crops { list-style: none; padding: 0; margin: 0; }
+.crop-head { display: flex; justify-content: space-between; gap: 12px; }
+.score { text-align: right; white-space: nowrap; }
+.score strong { font-size: 1.7rem; }
+.score em { display: block; font-style: normal; font-size: .85rem; color: var(--muted); }
+.bar { display: block; width: 100%; height: 10px; margin-top: 8px; }
+.bar-track { fill: var(--line); }
+.bar-fill { fill: var(--accent); }
+.barcol { min-width: 90px; }
+.barcol .bar { margin: 0; }
+summary { cursor: pointer; font-weight: 600; }
+
+.table-scroll { overflow-x: auto; position: relative; }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+caption { text-align: left; font-weight: 600; padding: 6px 0; }
+th, td { text-align: left; padding: 7px 10px 7px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.breakdown td:nth-child(2) { white-space: nowrap; }
+
+.suggestions { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.suggestion { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--info); border-radius: 10px; padding: 12px 14px; }
+.suggestion.warning { border-top-color: var(--warn); }
+.suggestion.watch { border-top-color: var(--watch); }
+.suggestion p { margin: 6px 0 0; }
+.tag { text-transform: uppercase; font-size: .7rem; font-weight: 700; letter-spacing: .05em; color: var(--info); }
+.warning .tag { color: var(--warn); }
+.watch .tag { color: var(--watch); }
+
+.recent { list-style: none; padding: 0; }
+.recent li { padding: 6px 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 10px; }
+.pager { display: flex; gap: 14px; margin: 12px 0; }
+.actions { display: flex; gap: 10px; margin-top: 20px; }
+.footer { color: var(--muted); font-size: .85rem; padding-top: 24px; padding-bottom: 32px; }
+
+@media (max-width: 760px) {
+  .columns, .pair { grid-template-columns: minmax(0, 1fr); }
+  .breakdown thead { display: none; }
+  .breakdown tr { display: block; border-bottom: 1px solid var(--line); padding: 6px 0; }
+  .breakdown th, .breakdown td { display: inline-block; border: 0; padding: 0 8px 0 0; }
+  .breakdown td:last-child { display: block; }
+}
+@media print {
+  .topbar, .actions, .footer { display: none; }
+  body { background: #fff; }
+  .card { break-inside: avoid; }
+}
+</style>
+  
+  
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="#">Agri Advisor</a>
+      <nav aria-label="Main">
+        
+          <a href="#" >Dashboard</a>
+        
+          <a href="#" >Weather</a>
+        
+          <a href="#" >History</a>
+        
+          <a href="#" >How it works</a>
+        
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+<p class="notice">Static sample of a result page: Pune, black soil, kharif, 700 mm rain, limited irrigation, dated 15 July 2026. Links are disabled.</p>
+    
+    
+<h1>Crop recommendations for Pune</h1>
+
+
+<dl class="facts">
+  <div><dt>Soil</dt><dd>Black (regur)</dd></div>
+  <div><dt>Season</dt><dd>Kharif</dd></div>
+  <div><dt>Season rainfall</dt><dd>700 mm</dd></div>
+  <div><dt>Irrigation</dt><dd>Limited irrigation</dd></div>
+  <div><dt>Temperature used</dt><dd>25.7 °C</dd></div>
+</dl>
+<p class="muted">Temperature source: typical kharif temperature for Pune (sample climate table).</p>
+
+<section aria-labelledby="crops-heading">
+  <h2 id="crops-heading">Recommended crops</h2>
+  
+    <p class="muted">Showing 5 of 15 suitable crops, best first. Equal scores mean equally suitable by these rules; ties are listed alphabetically.</p>
+    <ol class="crops">
+      
+        <li class="card crop">
+          <div class="crop-head">
+            <div><h3>1. Cotton</h3><span class="muted">Fibre · 160-200 days</span></div>
+            <div class="score"><strong>100</strong><span>/100</span><em>Highly suitable</em></div>
+          </div>
+          <svg class="bar" role="img" aria-label="Suitability 100.0 out of 100">
+    <rect class="bar-track" width="100%" height="100%" rx="4"/>
+    <rect class="bar-fill" width="100.0%" height="100%" rx="4"/>
+  </svg>
+          <p>Scout weekly for bollworms and sucking pests.</p>
+          <details open>
+            <summary>Why this score?</summary>
+            <table class="breakdown">
+              <thead><tr><th>Factor</th><th>Points</th><th>Reason</th></tr></thead>
+              <tbody>
+                
+                  <tr><th scope="row">Soil</th><td>30.0 / 30</td><td>Black (regur) soil is preferred for this crop.</td></tr>
+                
+                  <tr><th scope="row">Season</th><td>25.0 / 25</td><td>Kharif is a main growing season.</td></tr>
+                
+                  <tr><th scope="row">Water</th><td>25.0 / 25</td><td>700 mm available, within the ideal 700-1000 mm range.</td></tr>
+                
+                  <tr><th scope="row">Temperature</th><td>20.0 / 20</td><td>25.7 °C is within the ideal 23-32 °C range.</td></tr>
+                
+              </tbody>
+            </table>
+            
+          </details>
+        </li>
+      
+        <li class="card crop">
+          <div class="crop-head">
+            <div><h3>2. Pigeon pea (tur)</h3><span class="muted">Pulse · 150-200 days</span></div>
+            <div class="score"><strong>100</strong><span>/100</span><em>Highly suitable</em></div>
+          </div>
+          <svg class="bar" role="img" aria-label="Suitability 100.0 out of 100">
+    <rect class="bar-track" width="100%" height="100%" rx="4"/>
+    <rect class="bar-fill" width="100.0%" height="100%" rx="4"/>
+  </svg>
+          <p>Good intercrop; ensure drainage during heavy spells.</p>
+          <details >
+            <summary>Why this score?</summary>
+            <table class="breakdown">
+              <thead><tr><th>Factor</th><th>Points</th><th>Reason</th></tr></thead>
+              <tbody>
+                
+                  <tr><th scope="row">Soil</th><td>30.0 / 30</td><td>Black (regur) soil is preferred for this crop.</td></tr>
+                
+                  <tr><th scope="row">Season</th><td>25.0 / 25</td><td>Kharif is a main growing season.</td></tr>
+                
+                  <tr><th scope="row">Water</th><td>25.0 / 25</td><td>700 mm available, within the ideal 600-900 mm range.</td></tr>
+                
+                  <tr><th scope="row">Temperature</th><td>20.0 / 20</td><td>25.7 °C is within the ideal 23-32 °C range.</td></tr>
+                
+              </tbody>
+            </table>
+            
+          </details>
+        </li>
+      
+        <li class="card crop">
+          <div class="crop-head">
+            <div><h3>3. Sorghum (jowar)</h3><span class="muted">Millet · 100-125 days</span></div>
+            <div class="score"><strong>100</strong><span>/100</span><em>Highly suitable</em></div>
+          </div>
+          <svg class="bar" role="img" aria-label="Suitability 100.0 out of 100">
+    <rect class="bar-track" width="100%" height="100%" rx="4"/>
+    <rect class="bar-fill" width="100.0%" height="100%" rx="4"/>
+  </svg>
+          <p>Drought tolerant; watch for shoot fly in late sowings.</p>
+          <details >
+            <summary>Why this score?</summary>
+            <table class="breakdown">
+              <thead><tr><th>Factor</th><th>Points</th><th>Reason</th></tr></thead>
+              <tbody>
+                
+                  <tr><th scope="row">Soil</th><td>30.0 / 30</td><td>Black (regur) soil is preferred for this crop.</td></tr>
+                
+                  <tr><th scope="row">Season</th><td>25.0 / 25</td><td>Kharif is a main growing season.</td></tr>
+                
+                  <tr><th scope="row">Water</th><td>25.0 / 25</td><td>700 mm available, within the ideal 400-700 mm range.</td></tr>
+                
+                  <tr><th scope="row">Temperature</th><td>20.0 / 20</td><td>25.7 °C is within the ideal 24-32 °C range.</td></tr>
+                
+              </tbody>
+            </table>
+            
+          </details>
+        </li>
+      
+        <li class="card crop">
+          <div class="crop-head">
+            <div><h3>4. Soybean</h3><span class="muted">Oilseed · 90-110 days</span></div>
+            <div class="score"><strong>100</strong><span>/100</span><em>Highly suitable</em></div>
+          </div>
+          <svg class="bar" role="img" aria-label="Suitability 100.0 out of 100">
+    <rect class="bar-track" width="100%" height="100%" rx="4"/>
+    <rect class="bar-fill" width="100.0%" height="100%" rx="4"/>
+  </svg>
+          <p>Treat seed with Rhizobium before sowing.</p>
+          <details >
+            <summary>Why this score?</summary>
+            <table class="breakdown">
+              <thead><tr><th>Factor</th><th>Points</th><th>Reason</th></tr></thead>
+              <tbody>
+                
+                  <tr><th scope="row">Soil</th><td>30.0 / 30</td><td>Black (regur) soil is preferred for this crop.</td></tr>
+                
+                  <tr><th scope="row">Season</th><td>25.0 / 25</td><td>Kharif is a main growing season.</td></tr>
+                
+                  <tr><th scope="row">Water</th><td>25.0 / 25</td><td>700 mm available, within the ideal 600-900 mm range.</td></tr>
+                
+                  <tr><th scope="row">Temperature</th><td>20.0 / 20</td><td>25.7 °C is within the ideal 23-30 °C range.</td></tr>
+                
+              </tbody>
+            </table>
+            
+          </details>
+        </li>
+      
+        <li class="card crop">
+          <div class="crop-head">
+            <div><h3>5. Sunflower</h3><span class="muted">Oilseed · 90-100 days</span></div>
+            <div class="score"><strong>90</strong><span>/100</span><em>Highly suitable</em></div>
+          </div>
+          <svg class="bar" role="img" aria-label="Suitability 90.0 out of 100">
+    <rect class="bar-track" width="100%" height="100%" rx="4"/>
+    <rect class="bar-fill" width="90.0%" height="100%" rx="4"/>
+  </svg>
+          <p>Bees improve seed set; avoid spraying during flowering.</p>
+          <details >
+            <summary>Why this score?</summary>
+            <table class="breakdown">
+              <thead><tr><th>Factor</th><th>Points</th><th>Reason</th></tr></thead>
+              <tbody>
+                
+                  <tr><th scope="row">Soil</th><td>30.0 / 30</td><td>Black (regur) soil is preferred for this crop.</td></tr>
+                
+                  <tr><th scope="row">Season</th><td>15.0 / 25</td><td>Can be grown in Kharif, though it is not the main season.</td></tr>
+                
+                  <tr><th scope="row">Water</th><td>25.0 / 25</td><td>700 mm available, within the ideal 450-700 mm range.</td></tr>
+                
+                  <tr><th scope="row">Temperature</th><td>20.0 / 20</td><td>25.7 °C is within the ideal 20-28 °C range.</td></tr>
+                
+              </tbody>
+            </table>
+            
+          </details>
+        </li>
+      
+    </ol>
+  
+
+  
+    <details class="card">
+      <summary>Why 6 crops were ruled out</summary>
+      <ul><li><strong>Chickpea (gram):</strong> Not normally grown in Kharif.</li><li><strong>Wheat:</strong> Not normally grown in Kharif.</li><li><strong>Mustard:</strong> Not normally grown in Kharif.</li><li><strong>Watermelon:</strong> Not normally grown in Kharif.</li><li><strong>Potato:</strong> Not normally grown in Kharif.</li><li><strong>Barley:</strong> Not normally grown in Kharif.</li></ul>
+    </details>
+  
+</section>
+
+
+  
+  <section aria-labelledby="weather-heading">
+    <h2 id="weather-heading">Weather suggestions for Pune</h2>
+    
+      <p class="sample-flag"><strong>Sample data.</strong> This forecast is generated for demonstration and is not real weather. Add an API key for live forecasts.</p>
+    
+    <ul class="suggestions">
+      
+        <li class="suggestion watch">
+          <span class="tag">watch</span>
+          <h3>Delay spraying and top-dressing</h3>
+          <p>Rain in the next two days could wash off sprays and leach fertiliser.</p>
+          <p class="muted">Why: next 2 days: 17 mm, up to 80% chance of rain</p>
+        </li>
+      
+        <li class="suggestion watch">
+          <span class="tag">watch</span>
+          <h3>Fungal disease pressure</h3>
+          <p>Scout leaves often, improve air flow and use locally recommended protection if symptoms appear.</p>
+          <p class="muted">Why: average humidity 80% at 25 °C</p>
+        </li>
+      
+    </ul>
+    
+    <div class="table-scroll">
+      <table>
+        <caption>5-day outlook</caption>
+        <thead><tr><th>Day</th><th>Conditions</th><th>Min / max</th><th>Humidity</th><th>Rain</th><th class="barcol">Rain amount</th><th>Wind</th></tr></thead>
+        <tbody>
+          
+            <tr>
+              <th scope="row">Wed 15 Jul</th>
+              <td>Rain</td>
+              <td>21° / 28°C</td>
+              <td>81%</td>
+              <td>16.8 mm (80%)</td>
+              <td class="barcol"><svg class="bar" role="img" aria-label="16.8 mm of rain">
+    <rect class="bar-track" width="100%" height="100%" rx="4"/>
+    <rect class="bar-fill" width="84.0%" height="100%" rx="4"/>
+  </svg></td>
+              <td>8 km/h</td>
+            </tr>
+          
+            <tr>
+              <th scope="row">Thu 16 Jul</th>
+              <td>Cloudy</td>
+              <td>24° / 28°C</td>
+              <td>88%</td>
+              <td>0.0 mm (22%)</td>
+              <td class="barcol"><svg class="bar" role="img" aria-label="0.0 mm of rain">
+    <rect class="bar-track" width="100%" height="100%" rx="4"/>
+    <rect class="bar-fill" width="0.0%" height="100%" rx="4"/>
+  </svg></td>
+              <td>21 km/h</td>
+            </tr>
+          
+            <tr>
+              <th scope="row">Fri 17 Jul</th>
+              <td>Rain</td>
+              <td>21° / 29°C</td>
+              <td>78%</td>
+              <td>10.2 mm (79%)</td>
+              <td class="barcol"><svg class="bar" role="img" aria-label="10.2 mm of rain">
+    <rect class="bar-track" width="100%" height="100%" rx="4"/>
+    <rect class="bar-fill" width="51.0%" height="100%" rx="4"/>
+  </svg></td>
+              <td>21 km/h</td>
+            </tr>
+          
+            <tr>
+              <th scope="row">Sat 18 Jul</th>
+              <td>Rain</td>
+              <td>22° / 27°C</td>
+              <td>79%</td>
+              <td>17.8 mm (64%)</td>
+              <td class="barcol"><svg class="bar" role="img" aria-label="17.8 mm of rain">
+    <rect class="bar-track" width="100%" height="100%" rx="4"/>
+    <rect class="bar-fill" width="89.0%" height="100%" rx="4"/>
+  </svg></td>
+              <td>11 km/h</td>
+            </tr>
+          
+            <tr>
+              <th scope="row">Sun 19 Jul</th>
+              <td>Rain</td>
+              <td>22° / 28°C</td>
+              <td>76%</td>
+              <td>16.6 mm (70%)</td>
+              <td class="barcol"><svg class="bar" role="img" aria-label="16.6 mm of rain">
+    <rect class="bar-track" width="100%" height="100%" rx="4"/>
+    <rect class="bar-fill" width="83.0%" height="100%" rx="4"/>
+  </svg></td>
+              <td>20 km/h</td>
+            </tr>
+          
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  
+
+
+<p class="actions"><a class="button" href="#">New recommendation</a>
+  <button type="button" class="secondary js-only" id="print-button" hidden>Print</button></p>
+
+  </main>
+  <footer class="wrap footer">
+    Decision support only. Check advice with your local agricultural extension service.
+    Weather source: sample data (not real weather).
+  </footer>
+</body>
+</html>

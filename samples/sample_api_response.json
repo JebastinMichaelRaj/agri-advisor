@@ -1,0 +1,307 @@
+{
+  "input": {
+    "location": "Pune",
+    "soil_type": "black",
+    "season": "kharif",
+    "rainfall_mm": 700,
+    "temperature_c": null,
+    "irrigation": "limited"
+  },
+  "temperature_used_c": 25.7,
+  "temperature_source": "typical kharif temperature for Pune (sample climate table)",
+  "recommendations": [
+    {
+      "crop_id": "cotton",
+      "name": "Cotton",
+      "category": "Fibre",
+      "score": 100.0,
+      "rating": "Highly suitable",
+      "score_capped": false,
+      "breakdown": [
+        {
+          "factor": "soil",
+          "points": 30.0,
+          "max_points": 30,
+          "reason": "Black (regur) soil is preferred for this crop."
+        },
+        {
+          "factor": "season",
+          "points": 25.0,
+          "max_points": 25,
+          "reason": "Kharif is a main growing season."
+        },
+        {
+          "factor": "water",
+          "points": 25.0,
+          "max_points": 25,
+          "reason": "700 mm available, within the ideal 700-1000 mm range."
+        },
+        {
+          "factor": "temperature",
+          "points": 20.0,
+          "max_points": 20,
+          "reason": "25.7 °C is within the ideal 23-32 °C range."
+        }
+      ],
+      "duration_days": "160-200",
+      "tip": "Scout weekly for bollworms and sucking pests.",
+      "excluded_reason": null
+    },
+    {
+      "crop_id": "pigeon_pea",
+      "name": "Pigeon pea (tur)",
+      "category": "Pulse",
+      "score": 100.0,
+      "rating": "Highly suitable",
+      "score_capped": false,
+      "breakdown": [
+        {
+          "factor": "soil",
+          "points": 30.0,
+          "max_points": 30,
+          "reason": "Black (regur) soil is preferred for this crop."
+        },
+        {
+          "factor": "season",
+          "points": 25.0,
+          "max_points": 25,
+          "reason": "Kharif is a main growing season."
+        },
+        {
+          "factor": "water",
+          "points": 25.0,
+          "max_points": 25,
+          "reason": "700 mm available, within the ideal 600-900 mm range."
+        },
+        {
+          "factor": "temperature",
+          "points": 20.0,
+          "max_points": 20,
+          "reason": "25.7 °C is within the ideal 23-32 °C range."
+        }
+      ],
+      "duration_days": "150-200",
+      "tip": "Good intercrop; ensure drainage during heavy spells.",
+      "excluded_reason": null
+    },
+    {
+      "crop_id": "sorghum",
+      "name": "Sorghum (jowar)",
+      "category": "Millet",
+      "score": 100.0,
+      "rating": "Highly suitable",
+      "score_capped": false,
+      "breakdown": [
+        {
+          "factor": "soil",
+          "points": 30.0,
+          "max_points": 30,
+          "reason": "Black (regur) soil is preferred for this crop."
+        },
+        {
+          "factor": "season",
+          "points": 25.0,
+          "max_points": 25,
+          "reason": "Kharif is a main growing season."
+        },
+        {
+          "factor": "water",
+          "points": 25.0,
+          "max_points": 25,
+          "reason": "700 mm available, within the ideal 400-700 mm range."
+        },
+        {
+          "factor": "temperature",
+          "points": 20.0,
+          "max_points": 20,
+          "reason": "25.7 °C is within the ideal 24-32 °C range."
+        }
+      ],
+      "duration_days": "100-125",
+      "tip": "Drought tolerant; watch for shoot fly in late sowings.",
+      "excluded_reason": null
+    },
+    {
+      "crop_id": "soybean",
+      "name": "Soybean",
+      "category": "Oilseed",
+      "score": 100.0,
+      "rating": "Highly suitable",
+      "score_capped": false,
+      "breakdown": [
+        {
+          "factor": "soil",
+          "points": 30.0,
+          "max_points": 30,
+          "reason": "Black (regur) soil is preferred for this crop."
+        },
+        {
+          "factor": "season",
+          "points": 25.0,
+          "max_points": 25,
+          "reason": "Kharif is a main growing season."
+        },
+        {
+          "factor": "water",
+          "points": 25.0,
+          "max_points": 25,
+          "reason": "700 mm available, within the ideal 600-900 mm range."
+        },
+        {
+          "factor": "temperature",
+          "points": 20.0,
+          "max_points": 20,
+          "reason": "25.7 °C is within the ideal 23-30 °C range."
+        }
+      ],
+      "duration_days": "90-110",
+      "tip": "Treat seed with Rhizobium before sowing.",
+      "excluded_reason": null
+    },
+    {
+      "crop_id": "sunflower",
+      "name": "Sunflower",
+      "category": "Oilseed",
+      "score": 90.0,
+      "rating": "Highly suitable",
+      "score_capped": false,
+      "breakdown": [
+        {
+          "factor": "soil",
+          "points": 30.0,
+          "max_points": 30,
+          "reason": "Black (regur) soil is preferred for this crop."
+        },
+        {
+          "factor": "season",
+          "points": 15.0,
+          "max_points": 25,
+          "reason": "Can be grown in Kharif, though it is not the main season."
+        },
+        {
+          "factor": "water",
+          "points": 25.0,
+          "max_points": 25,
+          "reason": "700 mm available, within the ideal 450-700 mm range."
+        },
+        {
+          "factor": "temperature",
+          "points": 20.0,
+          "max_points": 20,
+          "reason": "25.7 °C is within the ideal 20-28 °C range."
+        }
+      ],
+      "duration_days": "90-100",
+      "tip": "Bees improve seed set; avoid spraying during flowering.",
+      "excluded_reason": null
+    }
+  ],
+  "suitable_count": 15,
+  "excluded": [
+    {
+      "crop_id": "chickpea",
+      "name": "Chickpea (gram)",
+      "reason": "Not normally grown in Kharif."
+    },
+    {
+      "crop_id": "wheat",
+      "name": "Wheat",
+      "reason": "Not normally grown in Kharif."
+    },
+    {
+      "crop_id": "mustard",
+      "name": "Mustard",
+      "reason": "Not normally grown in Kharif."
+    },
+    {
+      "crop_id": "watermelon",
+      "name": "Watermelon",
+      "reason": "Not normally grown in Kharif."
+    },
+    {
+      "crop_id": "potato",
+      "name": "Potato",
+      "reason": "Not normally grown in Kharif."
+    },
+    {
+      "crop_id": "barley",
+      "name": "Barley",
+      "reason": "Not normally grown in Kharif."
+    }
+  ],
+  "weather": {
+    "location": "Pune",
+    "provider": "mock",
+    "is_sample": true,
+    "days": [
+      {
+        "date": "2026-07-15",
+        "temp_min_c": 21.0,
+        "temp_max_c": 28.5,
+        "humidity_pct": 81,
+        "rainfall_mm": 16.8,
+        "rain_probability": 0.8,
+        "wind_kmh": 8.3,
+        "condition": "Rain"
+      },
+      {
+        "date": "2026-07-16",
+        "temp_min_c": 23.5,
+        "temp_max_c": 28.3,
+        "humidity_pct": 88,
+        "rainfall_mm": 0.0,
+        "rain_probability": 0.22,
+        "wind_kmh": 21.4,
+        "condition": "Cloudy"
+      },
+      {
+        "date": "2026-07-17",
+        "temp_min_c": 21.0,
+        "temp_max_c": 28.8,
+        "humidity_pct": 78,
+        "rainfall_mm": 10.2,
+        "rain_probability": 0.79,
+        "wind_kmh": 20.9,
+        "condition": "Rain"
+      },
+      {
+        "date": "2026-07-18",
+        "temp_min_c": 22.4,
+        "temp_max_c": 27.1,
+        "humidity_pct": 79,
+        "rainfall_mm": 17.8,
+        "rain_probability": 0.64,
+        "wind_kmh": 10.8,
+        "condition": "Rain"
+      },
+      {
+        "date": "2026-07-19",
+        "temp_min_c": 22.1,
+        "temp_max_c": 27.9,
+        "humidity_pct": 76,
+        "rainfall_mm": 16.6,
+        "rain_probability": 0.7,
+        "wind_kmh": 20.0,
+        "condition": "Rain"
+      }
+    ],
+    "suggestions": [
+      {
+        "severity": "watch",
+        "category": "spraying",
+        "title": "Delay spraying and top-dressing",
+        "message": "Rain in the next two days could wash off sprays and leach fertiliser.",
+        "trigger": "next 2 days: 17 mm, up to 80% chance of rain"
+      },
+      {
+        "severity": "watch",
+        "category": "disease",
+        "title": "Fungal disease pressure",
+        "message": "Scout leaves often, improve air flow and use locally recommended protection if symptoms appear.",
+        "trigger": "average humidity 80% at 25 °C"
+      }
+    ]
+  },
+  "weather_error": null,
+  "id": null
+}

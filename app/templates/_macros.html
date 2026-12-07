@@ -1,0 +1,54 @@
+{% macro field_error(errors, name) -%}
+  {% if errors.get(name) %}<span class="error" id="{{ name }}-error">{{ errors[name] }}</span>{% endif %}
+{%- endmacro %}
+
+{% macro invalid(errors, name) -%}
+  {% if errors.get(name) %}aria-invalid="true" aria-describedby="{{ name }}-error"{% endif %}
+{%- endmacro %}
+
+{# SVG attributes (not inline styles) so the strict Content-Security-Policy holds. #}
+{% macro bar(value, maximum, label) -%}
+  <svg class="bar" role="img" aria-label="{{ label }}">
+    <rect class="bar-track" width="100%" height="100%" rx="4"/>
+    <rect class="bar-fill" width="{{ (100 * value / maximum) | round(1) }}%" height="100%" rx="4"/>
+  </svg>
+{%- endmacro %}
+
+{% macro weather_panel(weather) %}
+  <section aria-labelledby="weather-heading">
+    <h2 id="weather-heading">Weather suggestions for {{ weather.location }}</h2>
+    {% if weather.is_sample %}
+      <p class="sample-flag"><strong>Sample data.</strong> This forecast is generated for demonstration and is not real weather. Add an API key for live forecasts.</p>
+    {% endif %}
+    <ul class="suggestions">
+      {% for s in weather.suggestions %}
+        <li class="suggestion {{ s.severity }}">
+          <span class="tag">{{ s.severity }}</span>
+          <h3>{{ s.title }}</h3>
+          <p>{{ s.message }}</p>
+          <p class="muted">Why: {{ s.trigger }}</p>
+        </li>
+      {% endfor %}
+    </ul>
+    {% set peak = [weather.days | map(attribute='rainfall_mm') | max, 20] | max %}
+    <div class="table-scroll">
+      <table>
+        <caption>{{ weather.days | length }}-day outlook</caption>
+        <thead><tr><th>Day</th><th>Conditions</th><th>Min / max</th><th>Humidity</th><th>Rain</th><th class="barcol">Rain amount</th><th>Wind</th></tr></thead>
+        <tbody>
+          {% for d in weather.days %}
+            <tr>
+              <th scope="row">{{ d.date | day_label }}</th>
+              <td>{{ d.condition }}</td>
+              <td>{{ d.temp_min_c | round | int }}° / {{ d.temp_max_c | round | int }}°C</td>
+              <td>{{ d.humidity_pct }}%</td>
+              <td>{{ d.rainfall_mm }} mm ({{ (d.rain_probability * 100) | round | int }}%)</td>
+              <td class="barcol">{{ bar(d.rainfall_mm, peak, d.rainfall_mm ~ ' mm of rain') }}</td>
+              <td>{{ d.wind_kmh | round | int }} km/h</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+{% endmacro %}

@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% from "_macros.html" import bar, weather_panel %}
+{% block title %}Results for {{ report.input.location }}{% endblock %}
+{% block content %}
+<h1>Crop recommendations for {{ report.input.location }}</h1>
+{% if report.created_at %}<p class="muted">Saved {{ report.created_at | timestamp }}</p>{% endif %}
+
+<dl class="facts">
+  <div><dt>Soil</dt><dd>{{ reference.soils[report.input.soil_type].label }}</dd></div>
+  <div><dt>Season</dt><dd>{{ report.input.season | capitalize }}</dd></div>
+  <div><dt>Season rainfall</dt><dd>{{ report.input.rainfall_mm | round | int }} mm</dd></div>
+  <div><dt>Irrigation</dt><dd>{{ reference.irrigation[report.input.irrigation].label }}</dd></div>
+  <div><dt>Temperature used</dt><dd>{{ report.temperature_used_c }} °C</dd></div>
+</dl>
+<p class="muted">Temperature source: {{ report.temperature_source }}.</p>
+
+<section aria-labelledby="crops-heading">
+  <h2 id="crops-heading">Recommended crops</h2>
+  {% if report.recommendations %}
+    <p class="muted">Showing {{ report.recommendations | length }} of {{ report.suitable_count }} suitable crops, best first. Equal scores mean equally suitable by these rules; ties are listed alphabetically.</p>
+    <ol class="crops">
+      {% for crop in report.recommendations %}
+        <li class="card crop">
+          <div class="crop-head">
+            <div><h3>{{ loop.index }}. {{ crop.name }}</h3><span class="muted">{{ crop.category }} · {{ crop.duration_days }} days</span></div>
+            <div class="score"><strong>{{ crop.score | round | int }}</strong><span>/100</span><em>{{ crop.rating }}</em></div>
+          </div>
+          {{ bar(crop.score, 100, 'Suitability ' ~ crop.score ~ ' out of 100') }}
+          <p>{{ crop.tip }}</p>
+          <details {% if loop.first %}open{% endif %}>
+            <summary>Why this score?</summary>
+            <table class="breakdown">
+              <thead><tr><th>Factor</th><th>Points</th><th>Reason</th></tr></thead>
+              <tbody>
+                {% for part in crop.breakdown %}
+                  <tr><th scope="row">{{ part.factor | capitalize }}</th><td>{{ part.points }} / {{ part.max_points }}</td><td>{{ part.reason }}</td></tr>
+                {% endfor %}
+              </tbody>
+            </table>
+            {% if crop.score_capped %}<p class="muted">Score capped because the soil is not listed for this crop.</p>{% endif %}
+          </details>
+        </li>
+      {% endfor %}
+    </ol>
+  {% else %}
+    <p class="notice bad">No crop in the knowledge base is suitable for these conditions. See the reasons below, or try a different season or irrigation level.</p>
+  {% endif %}
+
+  {% if report.excluded %}
+    <details class="card">
+      <summary>Why {{ report.excluded | length }} crops were ruled out</summary>
+      <ul>{% for item in report.excluded %}<li><strong>{{ item.name }}:</strong> {{ item.reason }}</li>{% endfor %}</ul>
+    </details>
+  {% endif %}
+</section>
+
+{% if report.weather %}
+  {{ weather_panel(report.weather) }}
+  {% if report.created_at %}<p class="muted">This is the outlook as it was when the report was saved. Use the Weather page for the latest.</p>{% endif %}
+{% else %}
+  <p class="notice bad" role="alert">Weather suggestions are unavailable: {{ report.weather_error }}</p>
+{% endif %}
+
+<p class="actions"><a class="button" href="{{ url_for('web.dashboard') }}">New recommendation</a>
+  <button type="button" class="secondary js-only" id="print-button" hidden>Print</button></p>
+{% endblock %}

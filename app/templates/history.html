@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}History{% endblock %}
+{% block content %}
+<h1>Recommendation history</h1>
+{% if items %}
+  <p class="muted">{{ total }} saved.</p>
+  <div class="table-scroll card">
+    <table>
+      <thead><tr><th>Saved</th><th>Location</th><th>Soil</th><th>Season</th><th>Rainfall</th><th>Top crop</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
+      <tbody>
+        {% for item in items %}
+          <tr>
+            <td>{{ item.created_at | timestamp }}</td>
+            <td><a href="{{ url_for('web.result', record_id=item.id) }}">{{ item.location }}</a></td>
+            <td>{{ reference.soils[item.soil_type].label if item.soil_type in reference.soils else item.soil_type }}</td>
+            <td>{{ item.season | capitalize }}</td>
+            <td>{{ item.rainfall_mm | round | int }} mm</td>
+            <td>{% if item.top_crop %}{{ item.top_crop }} ({{ item.top_score | round | int }}){% else %}None suitable{% endif %}</td>
+            <td>
+              <form method="post" action="{{ url_for('web.delete_record', record_id=item.id) }}" data-confirm="Delete this recommendation?">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="secondary small" type="submit">Delete</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <nav class="pager" aria-label="Pages">
+    {% if page > 1 %}<a href="{{ url_for('web.history', page=page - 1) }}">Newer</a>{% endif %}
+    <span>Page {{ page }} of {{ pages }}</span>
+    {% if page < pages %}<a href="{{ url_for('web.history', page=page + 1) }}">Older</a>{% endif %}
+  </nav>
+  <form method="post" action="{{ url_for('web.clear_history') }}" data-confirm="Delete ALL saved recommendations?">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="secondary" type="submit">Clear all history</button>
+  </form>
+{% else %}
+  <p>No saved recommendations yet. <a href="{{ url_for('web.dashboard') }}">Create the first one</a>.</p>
+{% endif %}
+{% endblock %}

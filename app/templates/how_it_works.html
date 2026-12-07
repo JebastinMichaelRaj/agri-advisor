@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}How it works{% endblock %}
+{% block content %}
+<h1>How recommendations are scored</h1>
+<div class="card">
+  <p>Every crop earns points out of 100:</p>
+  <ul>
+    <li><strong>Soil ({{ rules.WEIGHTS.soil }}):</strong> full points for a preferred soil, {{ (rules.PARTIAL_FIT * 100) | int }}% for a tolerated one, none otherwise.</li>
+    <li><strong>Season ({{ rules.WEIGHTS.season }}):</strong> full points in a main season, {{ (rules.PARTIAL_FIT * 100) | int }}% in a possible one.</li>
+    <li><strong>Water ({{ rules.WEIGHTS.water }}):</strong> full points inside the ideal range, falling away outside it. Irrigation fills shortfalls only.</li>
+    <li><strong>Temperature ({{ rules.WEIGHTS.temperature }}):</strong> the same shape as water.</li>
+  </ul>
+  <p>A crop is ruled out if it is out of season, has no water or temperature fit, or scores below {{ rules.MINIMUM_SCORE }}. An unlisted soil caps the score at {{ rules.UNLISTED_SOIL_CAP }}.</p>
+  <p>Ratings: {% for floor, label in rules.RATINGS %}{{ label }} from {{ floor }}{{ ", " if not loop.last else "." }}{% endfor %}</p>
+</div>
+<div class="card">
+  <h2>Weather rule thresholds</h2>
+  <ul>
+    <li>Heavy rain: {{ thresholds.HEAVY_RAIN_DAY_MM }} mm in a day or {{ thresholds.HEAVY_RAIN_TOTAL_MM }} mm across the outlook.</li>
+    <li>Delay spraying: {{ thresholds.RAIN_SOON_MM }} mm or {{ (thresholds.RAIN_SOON_PROBABILITY * 100) | int }}% chance of rain within two days.</li>
+    <li>Dry spell: under {{ thresholds.DRY_TOTAL_MM }} mm with highs of {{ thresholds.DRY_MIN_TMAX_C }} °C or more.</li>
+    <li>Heat: {{ thresholds.HEAT_TMAX_C }} °C or more. Frost: {{ thresholds.FROST_TMIN_C }} °C or less. Cool nights: {{ thresholds.COLD_TMIN_C }} °C or less.</li>
+    <li>Disease pressure: humidity of {{ thresholds.HUMID_PCT }}% or more in mild to warm weather. Strong wind: {{ thresholds.WINDY_KMH }} km/h or more.</li>
+  </ul>
+</div>
+<div class="card table-scroll">
+  <h2>Crop knowledge base</h2>
+  <p class="muted">Illustrative ranges, not calibrated for any particular district.</p>
+  <table>
+    <thead><tr><th>Crop</th><th>Main season</th><th>Preferred soils</th><th>Ideal water (mm)</th><th>Ideal temp (°C)</th></tr></thead>
+    <tbody>
+      {% for crop in reference.crops %}
+        <tr><th scope="row">{{ crop.name }}</th>
+          <td>{{ crop.seasons_primary | map('capitalize') | join(', ') }}</td>
+          <td>{{ crop.soils_preferred | map('capitalize') | join(', ') }}</td>
+          <td>{{ crop.water_mm[1] }}–{{ crop.water_mm[2] }}</td>
+          <td>{{ crop.temp_c[1] }}–{{ crop.temp_c[2] }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

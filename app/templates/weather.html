@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "_macros.html" import weather_panel %}
+{% block title %}Weather advice{% endblock %}
+{% block content %}
+<h1>Weather-based suggestions</h1>
+<form class="card inline" method="get" action="{{ url_for('web.weather') }}">
+  <div>
+    <label for="location">Location</label>
+    <input id="location" name="location" list="places" maxlength="80" required value="{{ location }}">
+    <datalist id="places">{% for place in reference.locations.values() %}<option value="{{ place.name }}">{% endfor %}</datalist>
+  </div>
+  <button type="submit">Show advice</button>
+</form>
+{% if error %}<p class="notice bad" role="alert">{{ error }}</p>{% endif %}
+{% if advice %}{{ weather_panel(advice) }}{% endif %}
+{% endblock %}

@@ -1,0 +1,22 @@
+{
+  "soils": {
+    "alluvial": {"label": "Alluvial", "description": "River-deposited, fertile, common on plains and deltas."},
+    "black":    {"label": "Black (regur)", "description": "Clay-rich, holds moisture, cracks when dry."},
+    "red":      {"label": "Red", "description": "Iron-rich, well drained, often low in nitrogen."},
+    "laterite": {"label": "Laterite", "description": "Leached, acidic soils of high-rainfall areas."},
+    "loamy":    {"label": "Loamy", "description": "Balanced sand, silt and clay; suits most crops."},
+    "sandy":    {"label": "Sandy", "description": "Coarse and fast draining; low water holding."},
+    "clay":     {"label": "Clay", "description": "Heavy, slow draining, holds water well."},
+    "silty":    {"label": "Silty", "description": "Fine, smooth, fertile but prone to compaction."}
+  },
+  "seasons": {
+    "kharif": {"label": "Kharif (monsoon, Jun-Oct)", "months": [6, 7, 8, 9, 10], "default_temp_c": 28},
+    "rabi":   {"label": "Rabi (winter, Nov-Mar)",    "months": [11, 12, 1, 2, 3], "default_temp_c": 19},
+    "zaid":   {"label": "Zaid (summer, Apr-May)",    "months": [4, 5],            "default_temp_c": 31}
+  },
+  "irrigation": {
+    "none":    {"label": "Rain-fed only",       "supplement_mm": 0},
+    "limited": {"label": "Limited irrigation",  "supplement_mm": 250},
+    "full":    {"label": "Assured irrigation",  "supplement_mm": null}
+  }
+}

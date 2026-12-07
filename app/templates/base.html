@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Dashboard{% endblock %} · Agri Advisor</title>
+  {% block head %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+  {% endblock %}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="{{ url_for('web.dashboard') }}">Agri Advisor</a>
+      <nav aria-label="Main">
+        {% for endpoint, label in [('web.dashboard', 'Dashboard'), ('web.weather', 'Weather'),
+                                   ('web.history', 'History'), ('web.how_it_works', 'How it works')] %}
+          <a href="{{ url_for(endpoint) }}" {% if request.endpoint == endpoint %}aria-current="page"{% endif %}>{{ label }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    {% for message in get_flashed_messages() %}
+      <p class="notice" role="status">{{ message }}</p>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="wrap footer">
+    Decision support only. Check advice with your local agricultural extension service.
+    Weather source: {{ 'sample data (not real weather)' if weather_provider == 'mock' else 'OpenWeatherMap' }}.
+  </footer>
+</body>
+</html>

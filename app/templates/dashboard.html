@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field_error, invalid %}
+{% block content %}
+<h1>What should you grow this season?</h1>
+<p class="lead">Describe your field to get ranked crop suggestions with the reasons behind each score, plus advice for the days ahead.</p>
+
+<div class="columns">
+  <form class="card" method="post" action="{{ url_for('web.recommend') }}" id="advice-form" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% if errors %}<p class="notice bad" role="alert">Please correct the highlighted fields.</p>{% endif %}
+
+    <label for="location">Location</label>
+    <input id="location" name="location" list="places" maxlength="80" required autocomplete="off"
+           value="{{ values.get('location', '') }}" placeholder="e.g. Pune" {{ invalid(errors, 'location') }}>
+    <datalist id="places">
+      {% for place in reference.locations.values() %}<option value="{{ place.name }}">{% endfor %}
+    </datalist>
+    {{ field_error(errors, 'location') }}
+
+    <div class="pair">
+      <div>
+        <label for="soil_type">Soil type</label>
+        <select id="soil_type" name="soil_type" required {{ invalid(errors, 'soil_type') }}>
+          <option value="">Choose…</option>
+          {% for key, soil in reference.soils.items() %}
+            <option value="{{ key }}" data-help="{{ soil.description }}" {% if values.get('soil_type') == key %}selected{% endif %}>{{ soil.label }}</option>
+          {% endfor %}
+        </select>
+        <small id="soil-help" class="muted"></small>
+        {{ field_error(errors, 'soil_type') }}
+      </div>
+      <div>
+        <label for="season">Season</label>
+        <select id="season" name="season" required {{ invalid(errors, 'season') }}>
+          {% for key, season in reference.seasons.items() %}
+            <option value="{{ key }}" {% if values.get('season') == key %}selected{% endif %}>{{ season.label }}</option>
+          {% endfor %}
+        </select>
+        {{ field_error(errors, 'season') }}
+      </div>
+    </div>
+
+    <div class="pair">
+      <div>
+        <label for="rainfall_mm">Expected season rainfall (mm)</label>
+        <input id="rainfall_mm" name="rainfall_mm" type="number" min="0" max="5000" step="any" required
+               value="{{ values.get('rainfall_mm', '') }}" {{ invalid(errors, 'rainfall_mm') }}>
+        {{ field_error(errors, 'rainfall_mm') }}
+      </div>
+      <div>
+        <label for="temperature_c">Mean temperature (°C, optional)</label>
+        <input id="temperature_c" name="temperature_c" type="number" min="-10" max="55" step="any"
+               value="{{ values.get('temperature_c', '') }}" placeholder="estimated if blank" {{ invalid(errors, 'temperature_c') }}>
+        {{ field_error(errors, 'temperature_c') }}
+      </div>
+    </div>
+
+    <div class="pair">
+      <div>
+        <label for="irrigation">Irrigation</label>
+        <select id="irrigation" name="irrigation" {{ invalid(errors, 'irrigation') }}>
+          {% for key, item in reference.irrigation.items() %}
+            <option value="{{ key }}" {% if values.get('irrigation') == key %}selected{% endif %}>{{ item.label }}</option>
+          {% endfor %}
+        </select>
+        {{ field_error(errors, 'irrigation') }}
+      </div>
+      <div>
+        <label for="top_n">Crops to show</label>
+        <input id="top_n" name="top_n" type="number" min="1" max="10" value="{{ values.get('top_n', '5') }}" {{ invalid(errors, 'top_n') }}>
+        {{ field_error(errors, 'top_n') }}
+      </div>
+    </div>
+
+    <button type="submit">Get recommendations</button>
+  </form>
+
+  <aside>
+    <section class="card" id="preview" data-endpoint="{{ url_for('api.weather') }}" aria-live="polite">
+      <h2>Weather preview</h2>
+      <p class="muted" id="preview-status">Enter a location to see current advice.</p>
+      <div id="preview-body"></div>
+    </section>
+
+    <section class="card">
+      <h2>Recent recommendations</h2>
+      {% if recent %}
+        <ul class="recent">
+          {% for item in recent %}
+            <li><a href="{{ url_for('web.result', record_id=item.id) }}">{{ item.location }} · {{ item.season | capitalize }}</a>
+              <span class="muted">{{ item.top_crop or 'No suitable crop' }}</span></li>
+          {% endfor %}
+        </ul>
+        <a href="{{ url_for('web.history') }}">View all {{ total }}</a>
+      {% else %}
+        <p class="muted">Nothing yet. Your results are saved here.</p>
+      {% endif %}
+    </section>
+  </aside>
+</div>
+{% endblock %}
